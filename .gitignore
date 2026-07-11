@@ -1,0 +1,21 @@
+# Конфигурации и данные
+config/
+data/
+*.key
+*.pem
+*.crt
+*.conf
+
+# Reality ключи
+*reality*.key
+reality_params.json
+
+# Логи
+*.log
+
+# Временные файлы
+*.tmp
+.cache/
+.DS_Store
+
+.worktrees/

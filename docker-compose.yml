@@ -1,0 +1,27 @@
+services:
+  xray:
+    image: ${XRAY_IMAGE:-ghcr.io/xtls/xray-core:latest}
+    container_name: xray
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./config/xray/config.json:/usr/local/etc/xray/config.json:ro
+      - ./data/xray:/var/log/xray
+    cap_add:
+      - NET_ADMIN
+      - NET_BIND_SERVICE
+    command: ["run", "-config", "/usr/local/etc/xray/config.json"]
+    environment:
+      - TZ=UTC
+
+  shadowsocks:
+    image: ghcr.io/shadowsocks/ssserver-rust:latest
+    container_name: shadowsocks
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./config/shadowsocks:/etc/shadowsocks
+      - ./data/shadowsocks:/var/log/shadowsocks
+    cap_add:
+      - NET_ADMIN
+    command: ssserver -c /etc/shadowsocks/config.json
